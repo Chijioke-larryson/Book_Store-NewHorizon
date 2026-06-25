@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ book.title }} | BookStore{% endblock %}
+{% block body_class %}detail-page{% endblock %}
+
+{% block content %}
+<article class="detail-card">
+    <p class="eyebrow">Book Spotlight</p>
+    <h1>{{ book.title }}</h1>
+    <p class="meta">By {{ book.author }}</p>
+    <p class="book-category">{{ book.category.name }}</p>
+    <p class="meta">Added: {{ book.created_at|date:'M d, Y' }}</p>
+    <p class="price">${{ book.price }}</p>
+
+    <h2>Description</h2>
+    <p class="description">{{ book.description }}</p>
+
+    <a class="back-link link-arrow" href="{% url 'book_list' %}">Back to book list</a>
+</article>
+
+{% if related_books %}
+<section class="related">
+    <h2>Related books</h2>
+    <div class="related-list">
+        {% for related_book in related_books %}
+        <div class="related-item">
+            <a href="{% url 'book_detail' related_book.id %}">{{ related_book.title }}</a>
+            <div class="meta">{{ related_book.author }} • ${{ related_book.price }}</div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+{% endblock %}

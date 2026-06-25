@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block title %}Home | BookStore{% endblock %}
+{% block body_class %}home-page{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <h1>Find your next favorite read.</h1>
+    <p>Discover books by category, explore details, and browse the newest additions to your collection.</p>
+</section>
+
+<div class="section-head">
+    <h2>Latest Books</h2>
+    <a href="{% url 'book_list' %}">View all books</a>
+</div>
+
+{% if latest_books %}
+<div class="book-grid">
+    {% for book in latest_books %}
+    <article class="book-card">
+        <h3>{{ book.title }}</h3>
+        <p>By {{ book.author }}</p>
+        <p class="book-category">{{ book.category.name }}</p>
+        <p class="price">${{ book.price }}</p>
+        <a class="link-arrow" href="{% url 'book_detail' book.id %}">Read details</a>
+    </article>
+    {% endfor %}
+</div>
+{% else %}
+<p class="empty-state">No books available yet.</p>
+{% endif %}
+
+<div class="section-head">
+    <h2>Categories</h2>
+</div>
+
+{% if categories %}
+<div class="category-tags">
+    {% for category in categories %}
+    <span>{{ category.name }}</span>
+    {% endfor %}
+</div>
+{% else %}
+<p class="empty-state">No categories available.</p>
+{% endif %}
+{% endblock %}
